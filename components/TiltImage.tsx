@@ -3,18 +3,18 @@ import { useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'motion/react';
 
 const springValues = {
-    damping: 30,
+    damping: 90,
     stiffness: 100,
     mass: 2
 };
 
-export default function TiltedImage({ rotateAmplitude = 3, }) {
+export default function TiltedImage({ rotateAmplitude = 10, }) {
     const ref = useRef<HTMLDivElement>(null);
     const x = useMotionValue(0);
     const y = useMotionValue(0);
     const rotateX = useSpring(useMotionValue(0), springValues);
     const rotateY = useSpring(useMotionValue(0), springValues);
-    const rotateFigcaption = useSpring(0, { stiffness: 350, damping: 30, mass: 1 });
+    const rotateFigcaption = useSpring(0, { stiffness: 50, damping: 30, mass: 1 });
 
     const [lastY, setLastY] = useState(0);
 
@@ -53,7 +53,7 @@ export default function TiltedImage({ rotateAmplitude = 3, }) {
             transition={{ type: "spring", stiffness: 320, damping: 70, mass: 1 }}
         >
             <motion.div className="relative transform-3d w-full max-w-4xl" style={{ rotateX, rotateY }} >
-                <motion.img src="/assets/hero-section-showcase.png"
+                <motion.img src="/assets/7f6ac8d2-86cc-4afe-9eb6-f3b80521e6f6.jpg"
                     className="w-full rounded-[15px] will-change-transform transform-[translateZ(0)]"
                     alt="hero section showcase"
                 />

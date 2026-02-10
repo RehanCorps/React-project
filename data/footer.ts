@@ -19,12 +19,5 @@ export const footerData: IFooter[] = [
             { name: "Careers", href: "#" },
             { name: "About", href: "#" },
         ]
-    },
-    {
-        title: "Legal",
-        links: [
-            { name: "Privacy", href: "#" },
-            { name: "Terms", href: "#" },
-        ]
     }
 ];

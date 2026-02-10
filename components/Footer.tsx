@@ -1,6 +1,6 @@
 'use client'
 import { footerData } from "@/data/footer";
-import { DribbbleIcon, LinkedinIcon, TwitterIcon, YoutubeIcon } from "lucide-react";
+import { MailIcon, LinkedinIcon, InstagramIcon, TwitterIcon, PhoneCallIcon, ChartBarIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
@@ -15,8 +15,8 @@ export default function Footer() {
                 viewport={{ once: true }}
                 transition={{ type: "spring", stiffness: 280, damping: 70, mass: 1 }}
             >
-                <a href="#!">
-                    <Image className="size-8 aspect-square" src="/assets/footer-logo.svg" alt="footer logo" width={32} height={32} priority />
+                <a href="/">
+                    <Image className="size-20 aspect-square" src="/assets/footer.png" alt="footer logo" width={50} height={100} priority />
                 </a>
                 {footerData.map((section, index) => (
                     <div key={index}>
@@ -24,7 +24,7 @@ export default function Footer() {
                         <ul className="mt-2 space-y-2">
                             {section.links.map((link: IFooterLink, index: number) => (
                                 <li key={index}>
-                                    <Link href={link.href} className="hover:text-pink-600 transition">
+                                    <Link href={link.href} className="hover:text-blue-50 transition">
                                         {link.name}
                                     </Link>
                                 </li>
@@ -41,20 +41,23 @@ export default function Footer() {
             >
                 <p className="max-w-60">Making every customer feel valued—no matter the size of your audience.</p>
                 <div className="flex items-center gap-4 mt-3">
-                    <a href="#!" rel="noreferrer">
-                        <DribbbleIcon className="size-5 hover:text-pink-500" />
+                    <a href="https://wa.me/923425040554" rel="noreferrer">
+                        <MailIcon className="size-5 hover:text-blue-500" />
                     </a>
                     <a href="#!" rel="noreferrer">
-                        <LinkedinIcon className="size-5 hover:text-pink-500" />
+                        <LinkedinIcon className="size-5 hover:text-blue-500" />
                     </a>
                     <a href="#!" rel="noreferrer">
-                        <TwitterIcon className="size-5 hover:text-pink-500" />
+                        <InstagramIcon className="size-5 hover:text-blue-500" />
                     </a>
                     <a href="#!" rel="noreferrer">
-                        <YoutubeIcon className="size-6 hover:text-pink-500" />
+                        <TwitterIcon className="size-5 hover:text-blue-500" />
+                    </a>
+                    <a href="#!" rel="noreferrer">
+                        <PhoneCallIcon className="size-5 hover:text-blue-500" />
                     </a>
                 </div>
-                <p className="mt-3 text-center">&copy; {new Date().getFullYear()} <a href="https://prebuiltui.com?utm_source=pixels" target="_blank">PrebuiltUI</a> • Distributed by <a href="https://themewagon.com" target="_blank">PrebuiltUI</a></p>
+                <p className="mt-3 text-center">&copy; {new Date().getFullYear()} <a href="https://rehnova.vercel.app" target="_blank">RehnovaDigitals</a> • All rights reserved.</p>
             </motion.div>
         </footer>
     );
